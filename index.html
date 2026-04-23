@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cute Page</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(180deg,#ffd6e7,#ffeef5);
+font-family:Segoe UI, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+}
+
+.box{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+width:320px;
+}
+
+.bear{
+font-size:60px;
+margin-bottom:10px;
+}
+
+#text{
+font-size:18px;
+margin-bottom:20px;
+color:#555;
+min-height:60px;
+}
+
+button{
+padding:10px 25px;
+border:none;
+border-radius:20px;
+background:#ff7fa6;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ff5d8d;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="bear">🧸</div>
+
+<div id="text"></div>
+
+<button onclick="next()">กดดูข้อความ 💌</button>
+
+</div>
+
+<script>
+
+const messages=[
+"งายหมูหมู 😊",
+"วันนี้เป็นไงบ้างงง",
+"ถ้าเหนื่อยก็พักบ้างนะ",
+"มีคนเป็นห่วงอยู่เสมอ 🧸",
+"เค้าคิดถึงแฟนที่สุดเลยนะะะ 💖"
+]
+
+let index=0
+
+function next(){
+
+if(index < messages.length){
+
+document.getElementById("text").innerText = messages[index]
+index++
+
+}else{
+
+document.getElementById("text").innerText="หมดแล้ววว 🧸💗"
+
+}
+
+}
+
+next()
+
+function heart(){
+
+const h=document.createElement("div")
+
+h.className="heart"
+
+h.innerHTML="💖"
+
+h.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(h)
+
+setTimeout(function(){
+h.remove()
+},5000)
+
+}
+
+setInterval(heart,400)
+
+</script>
+
+</body>
+</html>
